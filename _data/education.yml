@@ -1,0 +1,12 @@
+- name: "Yonsei University College of Medicine"
+  location: "Seoul, South Korea"
+  lines:
+    - text: "Medical student (M.D. program)"
+      years: "~2028"
+    - text: "Suksan Medical Scientist Scholarship"
+      years: "2023~"
+- name: "Daejeon Science High School"
+  location: "Daejeon, South Korea"
+  lines:
+    - text: ""
+      years: "2018~2021"

@@ -1,0 +1,19 @@
+# `url` and `role` are optional.
+- title: "Gadoc"
+  url: "https://gadoc.ai"
+  year: "2026"
+  points:
+    - "A hospital navigation service for Korea that turns a short symptom consultation into recommendations for where to get care."
+    - "Advanced to the final round of the AI Rookie competition (10 of 721 teams)."
+- title: "Medical AI Research Society (YUCM student club)"
+  role: "Team leader"
+  year: "2022"
+  points:
+    - "Designed and delivered the **MARS PyTorch Tutorial** lecture."
+    - "Led team project ***Understanding EEG*** to predict individualized VNS treatment effects in epileptic seizure patients."
+- title: "Digital Health Hackathon 2021"
+  role: "Team leader"
+  year: "2021"
+  points:
+    - "Participated in a challenge to identify 10 genes with a causal relationship to treatment effectiveness from a pool of 300 hypothetical genes."
+    - "Proposed a method to leverage an MLP to identify the causal relationship between gene expression and treatment response."
