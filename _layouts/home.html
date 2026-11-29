@@ -2,91 +2,116 @@
 layout: base
 ---
 <main>
-  <section class="hero">
-    <h1>{{ site.title }}</h1>
-    <p class="tagline">{{ page.tagline }}</p>
-    {% include contact-links.html %}
+  <section class="hero grid">
+    <h1 class="hero-name">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ page.tagline }}</p>
+    {% if page.focus %}
+    <div class="hero-focus">
+      <span class="label">Focus</span>
+      <ul>
+        {% for item in page.focus %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="hero-contact">
+      <span class="label">Contact</span>
+      {% include contact-links.html %}
+    </div>
   </section>
 
-  <section class="section" id="about">
-    <h2>About</h2>
+  <section class="section grid" id="about">
+    <header class="section-head"><span class="section-num">01</span><h2>About</h2></header>
     <div class="section-body prose">
       {{ content }}
     </div>
   </section>
 
-  <section class="section" id="publications">
-    <h2>Publications</h2>
-    <div class="section-body">
+  <section class="section grid" id="publications">
+    <header class="section-head"><span class="section-num">02</span><h2>Publications</h2></header>
+    <div class="section-body rows">
       {% for pub in site.data.publications %}
       <article class="pub">
-        {% if pub.url %}<a class="pub-title" href="{{ pub.url }}">{{ pub.title }}</a>{% else %}<span class="pub-title">{{ pub.title }}</span>{% endif %}
-        <p class="meta">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        <p class="meta">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        <div class="pub-media{% unless pub.figure %} is-empty{% endunless %}">
+          {% if pub.figure %}
+          {% capture fig_path %}figures/{{ pub.figure }}{% endcapture %}
+          <div class="pub-thumb">{% include {{ fig_path }} %}</div>
+          {% endif %}
+        </div>
+        <div class="pub-text">
+          {% if pub.url %}<a class="pub-title" href="{{ pub.url }}">{{ pub.title }}</a>{% else %}<span class="pub-title">{{ pub.title }}</span>{% endif %}
+          <p class="meta">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          <p class="meta venue">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        </div>
+        <span class="year">{{ pub.year }}</span>
       </article>
       {% endfor %}
       <p class="more"><a href="https://scholar.google.com/citations?user=yaFcIIIAAAAJ">See all on Google Scholar</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="news">
-    <h2>News</h2>
-    <div class="section-body">
-      {% for item in site.data.news %}
-      <div class="news-item">
-        <time>{{ item.date }}</time>
-        <p>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-      </div>
+      {% if site.data.presentations %}
+      <h3 class="subhead">Presentations</h3>
+      {% for item in site.data.presentations %}
+      <article class="pub pub-plain">
+        <p class="pub-type">{{ item.type }}</p>
+        <div class="pub-text">
+          {% if item.url %}<a class="pub-title" href="{{ item.url }}">{{ item.title }}</a>{% else %}<span class="pub-title">{{ item.title }}</span>{% endif %}
+          <p class="meta">{{ item.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          <p class="meta venue">{{ item.venue | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        </div>
+        <span class="year">{{ item.year }}</span>
+      </article>
       {% endfor %}
+      {% endif %}
     </div>
   </section>
 
-  <section class="section" id="projects">
-    <h2>Projects</h2>
-    <div class="section-body">
+  <section class="section grid" id="projects">
+    <header class="section-head"><span class="section-num">03</span><h2>Projects</h2></header>
+    <div class="section-body rows">
       {% for project in site.data.projects %}
       <div class="entry">
         <div class="entry-head">
           <p class="entry-title">{% if project.url %}<a href="{{ project.url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</p>
-          <span class="meta">{% if project.role %}{{ project.role }}, {% endif %}{{ project.year }}</span>
+          {% if project.role %}<p class="meta">{{ project.role }}</p>{% endif %}
         </div>
-        <ul>
+        <ul class="entry-points">
           {% for point in project.points %}
           <li>{{ point | markdownify | remove: '<p>' | remove: '</p>' }}</li>
           {% endfor %}
         </ul>
+        <span class="year">{{ project.year }}</span>
       </div>
       {% endfor %}
     </div>
   </section>
 
-  <section class="section" id="awards">
-    <h2>Awards</h2>
-    <div class="section-body">
+  <section class="section grid" id="awards">
+    <header class="section-head"><span class="section-num">04</span><h2>Awards</h2></header>
+    <div class="section-body rows">
       {% for award in site.data.awards %}
-      <div class="row">
+      <div class="award">
         <p>{{ award.text | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        <span class="meta">{{ award.year }}</span>
+        <span class="year">{{ award.year }}</span>
       </div>
       {% endfor %}
     </div>
   </section>
 
-  <section class="section" id="education">
-    <h2>Education</h2>
-    <div class="section-body">
+  <section class="section grid" id="education">
+    <header class="section-head"><span class="section-num">05</span><h2>Education</h2></header>
+    <div class="section-body rows">
       {% for school in site.data.education %}
       <div class="entry">
         <div class="entry-head">
           <p class="entry-title">{{ school.name }}</p>
-          <span class="meta">{{ school.location }}</span>
+          <p class="meta">{{ school.location }}</p>
         </div>
-        {% for line in school.lines %}
-        <div class="row">
-          <p class="meta">{{ line.text }}</p>
-          <span class="meta">{{ line.years }}</span>
+        <div class="entry-lines">
+          {% for line in school.lines %}
+          <div class="line">
+            <p>{{ line.text }}</p>
+            <span class="year">{{ line.years }}</span>
+          </div>
+          {% endfor %}
         </div>
-        {% endfor %}
       </div>
       {% endfor %}
     </div>

@@ -3,6 +3,10 @@ layout: default
 title: Blog
 ---
 
+{% if site.posts.size == 0 %}
+<p class="meta">No posts yet.</p>
+{% endif %}
+
 <ul class="post-list">
     {% for post in site.posts %}
     <li>

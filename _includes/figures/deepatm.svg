@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" class="pub-fig" role="img" aria-labelledby="atm-title" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="atm-title">DeepATM: amino acid, domain and coordinate embeddings of the 3,056 residue ATM protein pass through transformer blocks; the token at the variant position is concatenated with prior scores such as AlphaMissense and passed through a feedforward layer to predict the function score. Adapted from Lee et al., Cell 2025, Fig. 6a.</title>
+  <style>
+    .pub-fig { color: var(--ink, #16181d); font-family: var(--sans, Inter, "Helvetica Neue", Arial, sans-serif); }
+    .pub-fig .ln { fill: none; stroke: currentColor; stroke-width: 2; }
+    .pub-fig .thin { fill: none; stroke: currentColor; stroke-width: 1; opacity: .35; }
+    .pub-fig .box { fill: var(--ground, #fff); stroke: currentColor; stroke-width: 2; }
+    .pub-fig .cell { fill: currentColor; stroke: currentColor; stroke-width: 2; }
+    .pub-fig .solid { fill: currentColor; }
+    .pub-fig .hit { fill: var(--fig-accent, #e4322b); stroke: currentColor; stroke-width: 2; }
+    .pub-fig .lbl { fill: currentColor; font-size: 17px; }
+    .pub-fig .nt { fill: currentColor; font-size: 15px; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="atm-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- output -->
+  <rect class="solid" x="289" y="36" width="22" height="22"/>
+  <text class="lbl" x="324" y="53">Function score</text>
+  <path class="ln" d="M300 92 V62" marker-end="url(#atm-arrow)"/>
+  <rect class="box" x="250" y="92" width="100" height="12"/>
+  <path class="ln" d="M300 130 V108" marker-end="url(#atm-arrow)"/>
+
+  <!-- concatenate with prior scores -->
+  <circle class="box" cx="300" cy="146" r="16"/>
+  <path class="ln" d="M300 137 V155 M291 146 H309"/>
+  <path class="ln" d="M478 146 H319" marker-end="url(#atm-arrow)"/>
+  <rect class="cell" x="480" y="134" width="20" height="24" fill-opacity=".5"/>
+  <rect class="cell" x="500" y="134" width="20" height="24" fill-opacity=".2"/>
+  <rect class="cell" x="520" y="134" width="20" height="24" fill-opacity=".75"/>
+  <text class="lbl" x="480" y="186">Prior scores</text>
+
+  <!-- variant token -->
+  <path class="ln" d="M300 194 V165" marker-end="url(#atm-arrow)"/>
+  <g>
+    <rect class="cell" x="144" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="168" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="192" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="216" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="240" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="264" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="hit"  x="288" y="196" width="24" height="24"/>
+    <rect class="cell" x="312" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="336" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="360" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="384" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="408" y="196" width="24" height="24" fill-opacity=".15"/>
+    <rect class="cell" x="432" y="196" width="24" height="24" fill-opacity=".15"/>
+  </g>
+  <path class="ln" d="M300 252 V225" marker-end="url(#atm-arrow)"/>
+
+  <!-- transformer -->
+  <text class="lbl" x="30" y="297">Transformer</text>
+  <rect class="box" x="152" y="254" width="312" height="60"/>
+  <rect class="box" x="144" y="262" width="312" height="60"/>
+  <path class="ln" d="M300 358 V327" marker-end="url(#atm-arrow)"/>
+
+  <!-- embeddings -->
+  <rect class="thin" x="284" y="354" width="32" height="96"/>
+  <text class="lbl" x="30" y="378">Amino acid</text>
+  <text class="lbl" x="30" y="408">Domain</text>
+  <text class="lbl" x="30" y="438">Coordinate</text>
+  <g>
+    <rect class="box" x="144" y="360" width="24" height="24"/>
+    <rect class="box" x="168" y="360" width="24" height="24"/>
+    <rect class="box" x="192" y="360" width="24" height="24"/>
+    <rect class="box" x="216" y="360" width="24" height="24"/>
+    <rect class="box" x="240" y="360" width="24" height="24"/>
+    <rect class="box" x="264" y="360" width="24" height="24"/>
+    <rect class="hit" x="288" y="360" width="24" height="24"/>
+    <rect class="box" x="312" y="360" width="24" height="24"/>
+    <rect class="box" x="336" y="360" width="24" height="24"/>
+    <rect class="box" x="360" y="360" width="24" height="24"/>
+    <rect class="box" x="384" y="360" width="24" height="24"/>
+    <rect class="box" x="408" y="360" width="24" height="24"/>
+    <rect class="box" x="432" y="360" width="24" height="24"/>
+    <text class="nt" y="377"><tspan x="156">…</tspan><tspan x="180">R</tspan><tspan x="204">K</tspan><tspan x="228">D</tspan><tspan x="252">L</tspan><tspan x="276">E</tspan><tspan x="300">I</tspan><tspan x="324">H</tspan><tspan x="348">S</tspan><tspan x="372">Q</tspan><tspan x="396">T</tspan><tspan x="420">F</tspan><tspan x="444">…</tspan></text>
+  </g>
+  <g>
+    <rect class="cell" x="144" y="390" width="24" height="24" fill-opacity=".6"/>
+    <rect class="cell" x="168" y="390" width="24" height="24" fill-opacity=".6"/>
+    <rect class="cell" x="192" y="390" width="24" height="24" fill-opacity=".6"/>
+    <rect class="box"  x="216" y="390" width="24" height="24"/>
+    <rect class="box"  x="240" y="390" width="24" height="24"/>
+    <rect class="cell" x="264" y="390" width="24" height="24" fill-opacity=".25"/>
+    <rect class="cell" x="288" y="390" width="24" height="24" fill-opacity=".25"/>
+    <rect class="cell" x="312" y="390" width="24" height="24" fill-opacity=".25"/>
+    <rect class="cell" x="336" y="390" width="24" height="24" fill-opacity=".25"/>
+    <rect class="box"  x="360" y="390" width="24" height="24"/>
+    <rect class="cell" x="384" y="390" width="24" height="24" fill-opacity=".45"/>
+    <rect class="cell" x="408" y="390" width="24" height="24" fill-opacity=".45"/>
+    <rect class="box"  x="432" y="390" width="24" height="24"/>
+  </g>
+  <g>
+    <rect class="cell" x="144" y="420" width="24" height="24" fill-opacity=".05"/>
+    <rect class="cell" x="168" y="420" width="24" height="24" fill-opacity=".12"/>
+    <rect class="cell" x="192" y="420" width="24" height="24" fill-opacity=".18"/>
+    <rect class="cell" x="216" y="420" width="24" height="24" fill-opacity=".25"/>
+    <rect class="cell" x="240" y="420" width="24" height="24" fill-opacity=".32"/>
+    <rect class="cell" x="264" y="420" width="24" height="24" fill-opacity=".38"/>
+    <rect class="cell" x="288" y="420" width="24" height="24" fill-opacity=".45"/>
+    <rect class="cell" x="312" y="420" width="24" height="24" fill-opacity=".52"/>
+    <rect class="cell" x="336" y="420" width="24" height="24" fill-opacity=".58"/>
+    <rect class="cell" x="360" y="420" width="24" height="24" fill-opacity=".65"/>
+    <rect class="cell" x="384" y="420" width="24" height="24" fill-opacity=".72"/>
+    <rect class="cell" x="408" y="420" width="24" height="24" fill-opacity=".78"/>
+    <rect class="cell" x="432" y="420" width="24" height="24" fill-opacity=".85"/>
+  </g>
+  <path class="thin" style="opacity:1" d="M144 456 V462 H456 V456"/>
+  <text class="lbl" x="144" y="484">3,056 amino acids</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphN2VkYjI1ZC03MTNlLTQxOGEtYjUzZi0wMmM4YTdhMjM3MjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFbkUwVdj2W6DNXc99By8WQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphYWY0YTZmNC1kZDI1LTQ2OWUtOTJlZi0wZTlmZWI3MTkyMDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNosoPTeJEwocykAmKrbewO4QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzAaiblYFIX4opS90gREKLDI/Nhj9O5ZA9CvN30Lra+WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNc0gHz7bRV4XHy1KTPppHQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB13U+n7QxJ+YURmmhjRj6n29ktLYETnHtK5V3dHinv8ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR1EZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE3ZWRiMjVkLTcxM2UtNDE4YS1iNTNmLTAyYzhhN2EyMzcyMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNmODNkMDJlLTkyN2UtNGUyOC05Nzk4LTU3ZTA2NDcwNzdmN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDMBqJuVgUhfiilL3SBEQosMj82GP07lkD0K83fQutr5aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbrpknt7iGN63e0H+CemxoD3fB4T4nj2OjUMCRGuWXtCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOc/QE/unQzbgTo7MSxiKci1x/9MU6sRZqvMKeBscJO50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBIfrZaYTYs7Jnd406xz5hbnSOUhq0WmMWqRLo+pgokJs1zkPgQ1e0IRDwJsdKoa5clQ/Kczd/pMTfdAdVtdFU8=</c2pa:manifest></metadata></svg>

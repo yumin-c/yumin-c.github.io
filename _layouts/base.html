@@ -6,9 +6,18 @@
   <title>{% if page.layout == 'home' %}{{ site.title }}{% else %}{{ page.title }} - {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ site.description }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   {% feed_meta %}
@@ -16,19 +25,50 @@
 
 <body>
   <div class="wrap">
-    <header class="site-header">
-      {% unless page.layout == 'home' %}<a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
-      <nav class="site-nav">
+    <header class="site-header grid">
+      <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Primary">
         <a href="{{ '/#about' | relative_url }}">About</a>
         <a href="{{ '/#publications' | relative_url }}">Publications</a>
-        <a href="{{ '/#news' | relative_url }}">News</a>
         <a href="{{ '/#education' | relative_url }}">Education</a>
         <a href="{{ '/blog/' | relative_url }}">Blog</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">Theme</button>
     </header>
 
     {{ content }}
+
+    <footer class="site-footer grid">
+      <p class="footer-name">{{ site.title }}</p>
+      {% include contact-links.html %}
+      <p class="footer-year">&copy; {{ site.time | date: '%Y' }}</p>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function current() {
+        var t = root.getAttribute('data-theme');
+        return t ? t : (mq.matches ? 'dark' : 'light');
+      }
+      function render() {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        btn.textContent = next === 'dark' ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+      }
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        render();
+      });
+      if (mq.addEventListener) mq.addEventListener('change', render);
+      render();
+    })();
+  </script>
 </body>
 
 </html>
