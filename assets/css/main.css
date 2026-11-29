@@ -14,6 +14,7 @@
   --accent: #e4322b;
   --fig-accent: var(--accent);
   --selection-ink: #ffffff;
+  --on-accent: #ffffff;
 
   --sans: "Inter", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -88,12 +89,18 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   text-decoration-color: var(--muted);
-  transition: color .15s ease, text-decoration-color .15s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease, text-decoration-color .15s ease;
 }
 
+/* Hover: the accent fills the background behind the text. The shadow
+   pads the highlight a little without shifting the layout. */
 a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+  text-decoration-color: transparent;
 }
 
 a:focus-visible,
@@ -168,6 +175,7 @@ sup {
 
 .site-name {
   grid-column: 1 / 4;
+  justify-self: start;
   font-weight: 600;
   text-decoration: none;
 }
@@ -206,7 +214,9 @@ sup {
 }
 
 .theme-toggle:hover {
-  color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 /* ---------- Hero ---------- */
@@ -217,9 +227,9 @@ sup {
 
 .hero-name {
   grid-column: 1 / -1;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
   margin-left: -0.04em;
-  font-size: 4.5rem;
+  font-size: 3rem;
   line-height: 1;
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -253,6 +263,10 @@ sup {
   line-height: 1.7;
 }
 
+.hero-contact a {
+  width: fit-content;
+}
+
 .hero-contact .contact-links a {
   text-decoration: none;
 }
@@ -263,7 +277,7 @@ sup {
 }
 
 .hero-contact .contact-links a:hover::after {
-  color: var(--accent);
+  color: inherit;
 }
 
 /* ---------- Sections ---------- */
@@ -300,7 +314,7 @@ sup {
 
 /* About */
 .prose {
-  grid-column: 4 / 11;
+  grid-column: 4 / 13;
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -337,7 +351,52 @@ sup {
 }
 
 .pub-thumb {
+  position: relative;
   aspect-ratio: 6 / 5;
+  transform-origin: left center;
+  transition: scale .25s ease, translate .12s ease-out, background-color .25s ease;
+}
+
+/* Hovered figures zoom in and switch to the opposite theme. A short
+   script in home.html sets --jx/--jy so the zoomed figure moves against
+   the mouse. Hover is read on .pub-media, which does not move, so the
+   figure never slips out from under the pointer. */
+:root {
+  --inv-ink: #f0f0f0;
+  --inv-ground: #0f0f0f;
+  --inv-accent: #ff4b3e;
+}
+
+[data-theme="dark"] {
+  --inv-ink: #111111;
+  --inv-ground: #ffffff;
+  --inv-accent: #e4322b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --inv-ink: #111111;
+    --inv-ground: #ffffff;
+    --inv-accent: #e4322b;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pub-media:hover .pub-thumb {
+    z-index: 2;
+    scale: 1.8;
+    translate: var(--jx, 0px) var(--jy, 0px);
+    --ink: var(--inv-ink);
+    --ground: var(--inv-ground);
+    --fig-accent: var(--inv-accent);
+    background-color: var(--ground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-thumb {
+    transition: none;
+  }
 }
 
 .pub-thumb svg {
@@ -351,13 +410,15 @@ sup {
 }
 
 .pub-title {
-  display: block;
-  margin-bottom: 10px;
   font-size: 1.125rem;
   line-height: 1.3;
   font-weight: 500;
   letter-spacing: -0.012em;
   text-decoration: none;
+}
+
+.pub-title + .meta {
+  margin-top: 10px;
 }
 
 .pub .meta + .meta {
@@ -410,7 +471,10 @@ sup {
 .pub-plain .pub-title {
   font-size: 1.0625rem;
   font-weight: 500;
-  margin-bottom: 6px;
+}
+
+.pub-plain .pub-title + .meta {
+  margin-top: 6px;
 }
 
 /* Projects and education */
@@ -493,7 +557,7 @@ sup {
 }
 
 .page-body {
-  grid-column: 4 / 11;
+  grid-column: 4 / 13;
   padding-top: 32px;
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -686,7 +750,7 @@ pre code {
 
 /* ---------- Tablet ---------- */
 
-@media (max-width: 960px) {
+@media (max-width: 860px) {
   .hero-tagline {
     grid-column: 1 / -1;
     margin-bottom: 32px;
@@ -742,11 +806,6 @@ pre code {
   .site-nav {
     grid-column: 1 / -1;
     gap: 4px 18px;
-  }
-
-  .hero-name {
-    font-size: 3rem;
-    margin-bottom: 32px;
   }
 
   .hero-focus,

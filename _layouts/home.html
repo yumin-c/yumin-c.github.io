@@ -117,3 +117,29 @@ layout: base
     </div>
   </section>
 </main>
+
+<script>
+  /* Zoomed figures move against the mouse */
+  (function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SHIFT_X = 28, SHIFT_Y = 20;
+    function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+
+    document.querySelectorAll('.pub-media').forEach(function (media) {
+      var thumb = media.querySelector('.pub-thumb');
+      if (!thumb) return;
+      media.addEventListener('mousemove', function (e) {
+        var r = media.getBoundingClientRect();
+        var dx = clamp((e.clientX - r.left - r.width / 2) / (r.width / 2));
+        var dy = clamp((e.clientY - r.top - r.height / 2) / (r.height / 2));
+        thumb.style.setProperty('--jx', (-dx * SHIFT_X).toFixed(1) + 'px');
+        thumb.style.setProperty('--jy', (-dy * SHIFT_Y).toFixed(1) + 'px');
+      });
+      media.addEventListener('mouseleave', function () {
+        thumb.style.removeProperty('--jx');
+        thumb.style.removeProperty('--jy');
+      });
+    });
+  })();
+</script>
