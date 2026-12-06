@@ -32,6 +32,12 @@ date: 2026-12-05
 
 12월인 지금, 우리는 700여 팀 중 10팀 안에 선정돼 시상식을 기다리고 있다.
 
+<div class="post-gallery">
+  <img src="{{ '/assets/images/booth/gadoc-booth.jpg' | relative_url }}" alt="가닥 부스 전경" loading="lazy">
+  <img src="{{ '/assets/images/booth/ai-rookie-hall.jpg' | relative_url }}" alt="AI 루키 특별관" loading="lazy">
+  <img src="{{ '/assets/images/booth/booth-setup.jpg' | relative_url }}" alt="부스 설치 중인 모습" loading="lazy">
+</div>
+
 상금보다, 연세대에서 설문지를 들고 돌아다닐 때 관심을 가져준 학우들, 킨텍스 시연 날 뵌 열다섯 분의 심사위원분들, 코엑스에서 대화를 나눈 관람객분들이 오래 기억에 남을 것 같다.
 
 한 해 동안 끊임없이 집중해서 고민했던 경험에 감사하게 된다.
