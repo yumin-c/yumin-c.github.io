@@ -595,16 +595,30 @@ sup {
   filter: grayscale(0);
 }
 
-/* portrait shot sits full width beneath the two landscape shots */
-.post-gallery img:last-child {
+/* photo 1 spans full width on top */
+.post-gallery img:first-child {
   grid-column: 1 / -1;
-  max-height: 70vh;
-  object-position: center 30%;
+  aspect-ratio: 5 / 4;
+}
+
+/* photo 2 (landscape) and photo 3 (portrait) sit side by side below */
+.post-gallery img:nth-child(2),
+.post-gallery img:nth-child(3) {
+  aspect-ratio: 4 / 5;
 }
 
 @media (max-width: 640px) {
   .post-gallery {
     grid-template-columns: 1fr;
+  }
+
+  .post-gallery img,
+  .post-gallery img:first-child,
+  .post-gallery img:nth-child(2),
+  .post-gallery img:nth-child(3) {
+    grid-column: auto;
+    height: auto;
+    aspect-ratio: auto;
   }
 }
 
