@@ -2,10 +2,6 @@
 layout: home
 title: About
 tagline: Medical student, Yonsei University College of Medicine
-focus:
-  - Variant interpretation
-  - Genome editing
-  - Deep learning
 ---
 
 I am a medical student at Yonsei University College of Medicine, interested in genetics and precision medicine.

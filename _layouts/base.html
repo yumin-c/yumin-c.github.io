@@ -26,7 +26,7 @@
 <body>
   <div class="wrap">
     <header class="site-header grid">
-      <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="site-name" href="{{ '/' | relative_url }}">정유민<span class="site-name-en">{{ site.title }}</span></a>
       <nav class="site-nav" aria-label="Primary">
         <a href="{{ '/#about' | relative_url }}">About</a>
         <a href="{{ '/#publications' | relative_url }}">Publications</a>
@@ -39,7 +39,7 @@
     {{ content }}
 
     <footer class="site-footer grid">
-      <p class="footer-name">{{ site.title }}</p>
+      <p class="footer-name">정유민<span class="site-name-en">{{ site.title }}</span></p>
       {% include contact-links.html %}
       <p class="footer-year">&copy; {{ site.time | date: '%Y' }}</p>
     </footer>

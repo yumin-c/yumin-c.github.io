@@ -4,7 +4,7 @@ layout: base
 <main class="page grid">
   <h1 class="page-title">{{ page.title }}</h1>
   {% if page.date %}<p class="page-date">{{ page.date | date: "%Y.%m.%d" }}</p>{% endif %}
-  <article class="page-body">
+  <article class="page-body{% if page.body_class %} {{ page.body_class }}{% endif %}">
     {{ content }}
   </article>
 </main>

@@ -5,14 +5,6 @@ layout: base
   <section class="hero grid">
     <h1 class="hero-name">{{ site.title }}</h1>
     <p class="hero-tagline">{{ page.tagline }}</p>
-    {% if page.focus %}
-    <div class="hero-focus">
-      <span class="label">Focus</span>
-      <ul>
-        {% for item in page.focus %}<li>{{ item }}</li>{% endfor %}
-      </ul>
-    </div>
-    {% endif %}
     <div class="hero-contact">
       <span class="label">Contact</span>
       {% include contact-links.html %}
