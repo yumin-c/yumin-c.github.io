@@ -2,26 +2,25 @@
 layout: base
 ---
 <main>
-  <section class="hero grid">
+  <section class="hero grid" id="about">
     <h1 class="hero-name">{{ site.title }}</h1>
-    <p class="hero-tagline">{{ page.tagline }}</p>
-    <div class="hero-contact">
-      <span class="label">Contact</span>
+    <div class="hero-side">
+      <p class="hero-tagline">{{ page.tagline }}</p>
       {% include contact-links.html %}
     </div>
-  </section>
-
-  <section class="section grid" id="about">
-    <header class="section-head"><span class="section-num">01</span><h2>About</h2></header>
-    <div class="section-body prose">
-      {{ content }}
-    </div>
+    {% include photo.html src="rio-2026-redeemer.jpg" caption="Rio de Janeiro, 2026" class="ph-hero" eager=true alt="Looking up at the Christ the Redeemer statue against a deep blue sky" %}
   </section>
 
   <section class="section grid" id="publications">
-    <header class="section-head"><span class="section-num">02</span><h2>Publications</h2></header>
-    <div class="section-body rows">
+    <div class="section-body">
+      {% if page.research_intro %}
+      <div class="prose lead">{{ page.research_intro | markdownify }}</div>
+      {% endif %}
+
       {% for pub in site.data.publications %}
+      {% if page.research_note and pub.figure == page.research_note_before_figure %}
+      <div class="prose interlude">{{ page.research_note | markdownify }}</div>
+      {% endif %}
       <article class="pub">
         <div class="pub-media{% unless pub.figure %} is-empty{% endunless %}">
           {% if pub.figure %}
@@ -32,52 +31,55 @@ layout: base
         <div class="pub-text">
           {% if pub.url %}<a class="pub-title" href="{{ pub.url }}">{{ pub.title }}</a>{% else %}<span class="pub-title">{{ pub.title }}</span>{% endif %}
           <p class="meta">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-          <p class="meta venue">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          <p class="meta venue">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' }} · {{ pub.year }}</p>
         </div>
-        <span class="year">{{ pub.year }}</span>
       </article>
       {% endfor %}
-      <p class="more"><a href="https://scholar.google.com/citations?user=yaFcIIIAAAAJ">See all on Google Scholar</a></p>
+      <p class="more"><a href="https://scholar.google.com/citations?user=yaFcIIIAAAAJ">All publications on Google Scholar</a></p>
+
       {% if site.data.presentations %}
-      <h3 class="subhead">Presentations</h3>
-      {% for item in site.data.presentations %}
-      <article class="pub pub-plain">
-        <p class="pub-type">{{ item.type }}</p>
-        <div class="pub-text">
-          {% if item.url %}<a class="pub-title" href="{{ item.url }}">{{ item.title }}</a>{% else %}<span class="pub-title">{{ item.title }}</span>{% endif %}
+      <div class="talks">
+        {% for item in site.data.presentations %}
+        <article class="talk">
+          {% if item.url %}<a class="talk-title" href="{{ item.url }}">{{ item.title }}</a>{% else %}<span class="talk-title">{{ item.title }}</span>{% endif %}
           <p class="meta">{{ item.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-          <p class="meta venue">{{ item.venue | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-        </div>
-        <span class="year">{{ item.year }}</span>
-      </article>
-      {% endfor %}
+          <p class="meta">{{ item.type }} · {{ item.venue | markdownify | remove: '<p>' | remove: '</p>' }} · {{ item.year }}</p>
+        </article>
+        {% endfor %}
+      </div>
       {% endif %}
     </div>
   </section>
 
+  <div class="photo-band band-trio grid">
+    {% include photo.html src="berlin-2024-memorial.jpg" caption="Berlin, 2024" class="ph-c" alt="A child running between concrete stelae at a memorial in Berlin" %}
+    {% include photo.html src="sydney-2025-dolphin.jpg" caption="Sydney, 2025" class="ph-d" alt="A dolphin surfacing in deep blue water" %}
+    {% include photo.html src="berlin-2024-dome.jpg" caption="Berlin, 2024" class="ph-e" alt="Visitors on the spiral ramps of a glass dome" %}
+  </div>
+
   <section class="section grid" id="projects">
-    <header class="section-head"><span class="section-num">03</span><h2>Projects</h2></header>
-    <div class="section-body rows">
+    <div class="section-body">
       {% for project in site.data.projects %}
       <div class="entry">
-        <div class="entry-head">
-          <p class="entry-title">{% if project.url %}<a href="{{ project.url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</p>
-          {% if project.role %}<p class="meta">{{ project.role }}</p>{% endif %}
-        </div>
+        <p class="entry-title">{% if project.url %}<a href="{{ project.url }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</p>
+        <p class="meta">{% if project.role %}{{ project.role }} · {% endif %}{{ project.year }}</p>
         <ul class="entry-points">
           {% for point in project.points %}
           <li>{{ point | markdownify | remove: '<p>' | remove: '</p>' }}</li>
           {% endfor %}
         </ul>
-        <span class="year">{{ project.year }}</span>
       </div>
       {% endfor %}
     </div>
   </section>
 
+  <div class="photo-band band-pair grid">
+    {% include photo.html src="taipei-2024-umbrella.jpg" caption="Taipei, 2024" class="ph-a" alt="A yellow umbrella in front of a memorial hall in Taipei" %}
+    {% include photo.html src="seoul-2023-umbrellas.jpg" caption="Jongno, Seoul, 2023" class="ph-b" alt="People with umbrellas on a rainy plaza, black and white" %}
+  </div>
+
   <section class="section grid" id="awards">
-    <header class="section-head"><span class="section-num">04</span><h2>Awards</h2></header>
-    <div class="section-body rows">
+    <div class="section-body">
       {% for award in site.data.awards %}
       <div class="award">
         <p>{{ award.text | markdownify | remove: '<p>' | remove: '</p>' }}</p>
@@ -87,15 +89,12 @@ layout: base
     </div>
   </section>
 
-  <section class="section grid" id="education">
-    <header class="section-head"><span class="section-num">05</span><h2>Education</h2></header>
-    <div class="section-body rows">
+  <section class="section grid section-with-photo" id="education">
+    <div class="section-body">
       {% for school in site.data.education %}
       <div class="entry">
-        <div class="entry-head">
-          <p class="entry-title">{{ school.name }}</p>
-          <p class="meta">{{ school.location }}</p>
-        </div>
+        <p class="entry-title">{{ school.name }}</p>
+        <p class="meta">{{ school.location }}</p>
         <div class="entry-lines">
           {% for line in school.lines %}
           <div class="line">
@@ -107,7 +106,14 @@ layout: base
       </div>
       {% endfor %}
     </div>
+    {% include photo.html src="sydney-2025-harbour.jpg" caption="Sydney, 2025" class="ph-f" alt="A man sitting by the harbour railing facing the Opera House" %}
   </section>
+
+  {% if page.closing %}
+  <section class="section grid" id="contact">
+    <div class="prose closing">{{ page.closing | markdownify }}</div>
+  </section>
+  {% endif %}
 </main>
 
 <script>
