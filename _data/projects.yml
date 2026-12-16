@@ -1,10 +1,10 @@
 # `url` and `role` are optional.
 - title: "Gadoc"
-  url: "https://gadoc.ai"
   year: "2026"
   points:
+    - "Started during clinical rotations, after seeing how often patients struggled to reach the department they needed."
     - "A hospital navigation service for Korea that turns a short symptom consultation into recommendations for where to get care."
-    - "Advanced to the final round of the AI Rookie competition (10 of 721 teams)."
+    - "Placed 4th of 721 teams in the AI Rookie competition."
 - title: "Medical AI Research Society (YUCM student club)"
   role: "Team leader"
   year: "2022"
